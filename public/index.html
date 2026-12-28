@@ -7,39 +7,41 @@
     <link rel="stylesheet" href="css/styles.css">
 </head>
 <body>
-    <header>وصفات يوتيوب / YT Recipes</header>
+    <header id="header-title" data-i18n="header-title">وصفات يوتيوب / YT Recipes</header>
     <div id="view-recipes" class="view active">
-        <input type="text" id="search-recipes" class="search-bar" placeholder="البحث عن وصفة...">
+        <input type="text" id="search-recipes" class="search-bar" data-placeholder="search-placeholder">
         <div class="recipe-grid" id="recipes-container"></div>
     </div>
     <div id="view-add" class="view">
         <div class="tab-toggle">
-            <button id="mode-yt" class="active" onclick="setMode('yt')">YouTube AI</button>
-            <button id="mode-manual" onclick="setMode('manual')">يدوي</button>
+            <button id="mode-yt" class="active" onclick="setMode('yt')" data-i18n="yt-mode">YouTube AI</button>
+            <button id="mode-manual" onclick="setMode('manual')" data-i18n="manual-mode">يدوي</button>
         </div>
         <div id="form-yt">
-            <input type="text" id="yt-url" placeholder="رابط يوتيوب">
-            <select id="yt-lang">
-                <option value="auto">لغة الفيديو (Original)</option>
-                <option value="ar" selected>العربية (Arabic)</option>
-                <option value="fr">Français (French)</option>
-                <option value="en">English</option>
+            <input type="text" id="yt-url" data-placeholder="url-placeholder">
+            <label for="yt-lang" id="label-lang-text" style="display:block; margin-bottom: 5px; font-size: 0.9rem;" data-i18n="label-lang">لغة الوصفة</label>
+            <select id="yt-lang" class="lang-select">
+                <option value="auto" data-i18n="lang-auto">الأصلية (Original)</option>
+                <option value="ar" selected data-i18n="lang-ar">العربية (Arabic)</option>
+                <option value="fr" data-i18n="lang-fr">Français (French)</option>
+                <option value="en" data-i18n="lang-en">English</option>
             </select>
-            <button id="load-video" class="btn">تحميل الفيديو</button>
+            <div id="loading-banner" data-i18n="loading-banner">جاري استخراج المقادير والخطوات بالذكاء الاصطناعي...</div>
+            <button id="load-video" class="btn" data-i18n="load-video">تحميل الفيديو</button>
             <div id="video-preview"></div>
         </div>
-        <input type="text" id="recipe-title" placeholder="عنوان الوصفة">
-        <textarea id="recipe-ingredients" placeholder="المكونات (واحدة في كل سطر)"></textarea>
-        <textarea id="recipe-steps" placeholder="الخطوات (واحدة في كل سطر)"></textarea>
-        <button id="save-recipe" class="btn">حفظ الوصفة</button>
+        <input type="text" id="recipe-title" data-placeholder="title-placeholder">
+        <textarea id="recipe-ingredients" data-placeholder="ingredients-placeholder"></textarea>
+        <textarea id="recipe-steps" data-placeholder="steps-placeholder"></textarea>
+        <button id="save-recipe" class="btn" data-i18n="save-recipe">حفظ الوصفة</button>
     </div>
     <div id="view-settings" class="view">
         <button id="lang-toggle" class="btn">عربي / EN</button>
     </div>
     <nav class="nav" id="main-nav">
-        <button onclick="showView('view-recipes', this)" class="active"><span>📖</span>وصفاتي</button>
-        <button onclick="showView('view-add', this)"><span>➕</span>إضافة</button>
-        <button onclick="showView('view-settings', this)"><span>⚙</span>الإعدادات</button>
+        <button onclick="showView('view-recipes', this)" class="active"><span id="tab-recipes">📖</span><span data-i18n="tab-recipes">وصفاتي</span></button>
+        <button onclick="showView('view-add', this)"><span id="tab-add">➕</span><span data-i18n="tab-add">إضافة</span></button>
+        <button onclick="showView('view-settings', this)"><span id="tab-settings">⚙</span><span data-i18n="tab-settings">الإعدادات</span></button>
     </nav>
     <div id="detail-view">
         <button onclick="closeDetail()" class="btn" style="width:auto">Back</button>

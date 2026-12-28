@@ -62,9 +62,52 @@ input, textarea {
   width: 100%; background: var(--card-bg); border: 1px solid var(--border);
   color: var(--text-primary); padding: 12px; border-radius: 12px; box-sizing: border-box; margin-bottom: 10px;
 }
+textarea {
+  min-height: 120px;
+  line-height: 1.6;
+  padding: 12px 14px;
+  resize: vertical;
+  box-sizing: border-box;
+}
+.lang-select {
+  background: #1a1816;
+  color: #f5f0ea;
+  border: 1px solid rgba(242, 204, 143, 0.18);
+  border-radius: 12px;
+  padding: 10px 14px;
+  width: 100%;
+  margin-bottom: 10px;
+  appearance: none; /* remove default arrow */
+}
+#loading-banner {
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.3s ease, visibility 0.3s ease;
+  background: var(--accent);
+  color: white;
+  padding: 12px;
+  border-radius: 12px;
+  margin-bottom: 10px;
+  text-align: center;
+  font-weight: bold;
+}
+#loading-banner.visible {
+  opacity: 1;
+  visibility: visible;
+}
+#loading-banner::after {
+  content: " ...";
+  animation: dots 1.5s infinite;
+}
+@keyframes dots {
+  0% { content: "."; }
+  33% { content: ".."; }
+  66% { content: "..."; }
+}
 .btn {
   background: var(--accent); color: white; padding: 12px; border-radius: 12px; border: none; width: 100%; font-weight: bold;
 }
+.btn:disabled { opacity: 0.5; cursor: not-allowed; }
 .search-bar {
   border-radius: 50px; padding: 10px 16px; margin-bottom: 16px;
 }

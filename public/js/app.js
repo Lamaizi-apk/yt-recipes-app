@@ -2,6 +2,99 @@ const recipesContainer = document.getElementById('recipes-container');
 const detailView = document.getElementById('detail-view');
 const DEFAULT_WORKER_URL = 'https://yt-recipes-worker.med-lamaizi-job.workers.dev';
 
+const translations = {
+    ar: {
+        'header-title': 'وصفات يوتيوب / YT Recipes',
+        'search-placeholder': 'البحث عن وصفة...',
+        'yt-mode': 'YouTube AI',
+        'manual-mode': 'يدوي',
+        'url-placeholder': 'رابط يوتيوب',
+        'label-lang': 'لغة الوصفة',
+        'lang-auto': 'الأصلية (Original)',
+        'lang-ar': 'العربية (Arabic)',
+        'lang-fr': 'Français (French)',
+        'lang-en': 'English',
+        'loading-banner': 'جاري استخراج المقادير والخطوات بالذكاء الاصطناعي...',
+        'load-video': 'تحميل الفيديو',
+        'title-placeholder': 'عنوان الوصفة',
+        'ingredients-placeholder': 'المكونات (واحدة في كل سطر)',
+        'steps-placeholder': 'الخطوات (واحدة في كل سطر)',
+        'save-recipe': 'حفظ الوصفة',
+        'tab-recipes': 'وصفاتي',
+        'tab-add': 'إضافة',
+        'tab-settings': 'الإعدادات',
+        'toast-loading': 'جاري التحميل...',
+        'toast-error': 'خطأ في تحميل الوصفة',
+        'toast-saved': 'تم حفظ الوصفة!',
+        'toast-invalid-url': 'رابط يوتيوب غير صالح',
+        'ingredients-label': 'المكونات',
+        'steps-label': 'الخطوات',
+        'watch-video': 'مشاهدة الفيديو',
+        'edit-btn': 'تعديل',
+        'delete-btn': 'حذف',
+        'ingredients-count': 'مكونات',
+        'manual-badge': 'يدوي',
+        'confirm-delete': 'هل أنت متأكد؟',
+        'empty-state-text': 'لا توجد وصفات بعد',
+        'empty-state-btn': '+ إضافة وصفة'
+    },
+    en: {
+        'header-title': 'YT Recipes',
+        'search-placeholder': 'Search for a recipe...',
+        'yt-mode': 'YouTube AI',
+        'manual-mode': 'Manual',
+        'url-placeholder': 'YouTube URL',
+        'label-lang': 'Recipe Language',
+        'lang-auto': 'Original',
+        'lang-ar': 'Arabic (العربية)',
+        'lang-fr': 'French (Français)',
+        'lang-en': 'English',
+        'loading-banner': 'Extracting ingredients & steps with AI...',
+        'load-video': 'Load Video',
+        'title-placeholder': 'Recipe Title',
+        'ingredients-placeholder': 'Ingredients (one per line)',
+        'steps-placeholder': 'Steps (one per line)',
+        'save-recipe': 'Save Recipe',
+        'tab-recipes': 'My Recipes',
+        'tab-add': 'Add',
+        'tab-settings': 'Settings',
+        'toast-loading': 'Loading...',
+        'toast-error': 'Error loading recipe',
+        'toast-saved': 'Recipe saved!',
+        'toast-invalid-url': 'Invalid YouTube URL',
+        'ingredients-label': 'Ingredients',
+        'steps-label': 'Steps',
+        'watch-video': 'Watch Video',
+        'edit-btn': 'Edit',
+        'delete-btn': 'Delete',
+        'ingredients-count': 'ingredients',
+        'manual-badge': 'Manual',
+        'confirm-delete': 'Are you sure?',
+        'empty-state-text': 'No recipes yet',
+        'empty-state-btn': '+ Add recipe'
+    }
+};
+
+let currentLang = localStorage.getItem('appLang') || 'ar';
+
+function t(key) {
+    return translations[currentLang][key] || key;
+}
+
+function updateUI() {
+    document.documentElement.dir = currentLang === 'ar' ? 'rtl' : 'ltr';
+    document.documentElement.lang = currentLang;
+    localStorage.setItem('appLang', currentLang);
+
+    document.querySelectorAll('[data-i18n]').forEach(el => {
+        el.textContent = t(el.getAttribute('data-i18n'));
+    });
+    document.querySelectorAll('[data-placeholder]').forEach(el => {
+        el.placeholder = t(el.getAttribute('data-placeholder'));
+    });
+    renderRecipes();
+}
+
 function showView(id, btn) {
     document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
     document.getElementById(id).classList.add('active');
@@ -30,12 +123,17 @@ document.getElementById('load-video').onclick = async () => {
     const url = document.getElementById('yt-url').value;
     const selectedLang = document.getElementById('yt-lang').value;
     const workerUrl = DEFAULT_WORKER_URL;
+    const loadBtn = document.getElementById('load-video');
+    const loadingBanner = document.getElementById('loading-banner');
 
     const ytId = getYouTubeId(url);
-    if (!ytId) return showToast('رابط يوتيوب غير صالح');
+    if (!ytId) return showToast(translations[currentLang]['toast-invalid-url']);
 
     document.getElementById('video-preview').innerHTML = `<img src="https://img.youtube.com/vi/${ytId}/0.jpg" style="width:100%">`;
-    showToast('جاري التحميل...');
+
+    // Show loading
+    loadingBanner.classList.add('visible');
+    loadBtn.disabled = true;
 
     try {
         const response = await fetch(`${workerUrl}?url=${encodeURIComponent(url)}&lang=${selectedLang}`);
@@ -46,7 +144,11 @@ document.getElementById('load-video').onclick = async () => {
         // Store videoId if the element exists
         if (document.getElementById('yt-id')) document.getElementById('yt-id').value = ytId;
     } catch (e) {
-        showToast('خطأ في تحميل الوصفة');
+        showToast(translations[currentLang]['toast-error']);
+    } finally {
+        // Hide loading
+        loadingBanner.classList.remove('visible');
+        loadBtn.disabled = false;
     }
 };
 
@@ -83,9 +185,10 @@ document.getElementById('mode-yt').onclick = () => setMode('yt');
 document.getElementById('mode-manual').onclick = () => setMode('manual');
 
 document.getElementById('lang-toggle').onclick = () => {
-    const html = document.documentElement;
-    const isRtl = html.getAttribute('dir') === 'rtl';
-    html.setAttribute('dir', isRtl ? 'ltr' : 'rtl');
+    currentLang = currentLang === 'ar' ? 'en' : 'ar';
+    localStorage.setItem('appLang', currentLang);
+    updateUI();
+    renderRecipes();
 };
 
 function renderRecipes() {
@@ -94,8 +197,8 @@ function renderRecipes() {
     if (recipes.length === 0) {
         recipesContainer.innerHTML = `
             <div class="empty-state">
-                <p>لا توجد وصفات بعد</p>
-                <button class="btn" onclick="showView('view-add', document.querySelectorAll('.nav button')[1])">+ إضافة وصفة</button>
+                <p data-i18n="empty-state-text">${t('empty-state-text')}</p>
+                <button class="btn" onclick="showView('view-add', document.querySelectorAll('.nav button')[1])" data-i18n="empty-state-btn">${t('empty-state-btn')}</button>
             </div>`;
         return;
     }
@@ -108,9 +211,9 @@ function renderRecipes() {
             ${ytId ? `<img src="https://img.youtube.com/vi/${ytId}/0.jpg">` : '<div style="height:100px;background:var(--card-bg)"></div>'}
             <div class="card-content">
                 <h3>${r.title}</h3>
-                <p>${r.ingredients.length} مكونات</p>
+                <p>${r.ingredients.length} ${t('ingredients-count')}</p>
             </div>
-            <div class="badge">${r.source === 'youtube' ? 'YouTube' : 'يدوي'}</div>
+            <div class="badge">${r.source === 'youtube' ? 'YouTube' : t('manual-badge')}</div>
         `;
         recipesContainer.appendChild(div);
     });
@@ -126,18 +229,18 @@ function openDetail(id) {
     const ytId = r.videoId || getYouTubeId(r.ytUrl || '');
 
     content.innerHTML = `
-        ${ytId ? `<a href="https://youtube.com/watch?v=${ytId}" target="_blank" class="btn">مشاهدة الفيديو</a>` : ''}
-        <h4>المكونات</h4>
+        ${ytId ? `<a href="https://youtube.com/watch?v=${ytId}" target="_blank" class="btn">${t('watch-video')}</a>` : ''}
+        <h4>${t('ingredients-label')}</h4>
         ${r.ingredients.map((ing, i) => `
             <div class="checkbox-item" onclick="event.stopPropagation()"><input type="checkbox" ${r.checked[('ing-'+i)] ? 'checked' : ''} onchange="toggleItem(${r.id}, 'ing', ${i})"> ${ing}</div>
         `).join('')}
-        <h4>الخطوات</h4>
+        <h4>${t('steps-label')}</h4>
         ${r.steps.map((step, i) => `
             <div class="checkbox-item" onclick="event.stopPropagation()"><input type="checkbox" ${r.checked[('step-'+i)] ? 'checked' : ''} onchange="toggleItem(${r.id}, 'step', ${i})"> ${step}</div>
         `).join('')}
         <div style="display: flex; gap: 10px; margin-top:20px;">
-            <button onclick="editRecipe(${r.id})" style="flex:1;background:var(--secondary);color:white;border:none;padding:10px;border-radius:5px;">تعديل</button>
-            <button onclick="deleteRecipe(${r.id})" style="flex:1;background:red;color:white;border:none;padding:10px;border-radius:5px;">حذف</button>
+            <button onclick="editRecipe(${r.id})" style="flex:1;background:var(--accent);color:white;border:none;padding:10px;border-radius:5px;">${t('edit-btn')}</button>
+            <button onclick="deleteRecipe(${r.id})" style="flex:1;background:red;color:white;border:none;padding:10px;border-radius:5px;">${t('delete-btn')}</button>
         </div>
     `;
     detailView.classList.add('active');
@@ -183,7 +286,7 @@ window.toggleItem = function(recipeId, type, index) {
 };
 
 window.deleteRecipe = function(id) {
-    if(!confirm("هل أنت متأكد؟")) return;
+    if(!confirm(t('confirm-delete'))) return;
     let recipes = JSON.parse(localStorage.getItem('recipes') || '[]');
     recipes = recipes.filter(r => r.id !== id);
     localStorage.setItem('recipes', JSON.stringify(recipes));
@@ -191,4 +294,4 @@ window.deleteRecipe = function(id) {
     renderRecipes();
 };
 
-renderRecipes();
+updateUI();
