@@ -1,0 +1,14 @@
+{
+  "name": "yt-recipes-app",
+  "version": "1.0.0",
+  "description": "YouTube Recipes MVP",
+  "main": "public/js/app.js",
+  "scripts": {
+    "cap": "cap"
+  },
+  "dependencies": {
+    "@capacitor/android": "^7.0.0",
+    "@capacitor/cli": "^7.0.0",
+    "@capacitor/core": "^7.0.0"
+  }
+}

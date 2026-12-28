@@ -1,0 +1,6 @@
+{
+  "appId": "com.lamaizi.ytrecipes",
+  "appName": "YT Recipes",
+  "webDir": "public",
+  "bundledWebRuntime": false
+}
