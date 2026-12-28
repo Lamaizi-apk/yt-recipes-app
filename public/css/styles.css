@@ -10,13 +10,17 @@ body {
     font-family: sans-serif;
     margin: 0;
     padding: 1rem;
-    padding-top: env(safe-area-inset-top);
+    padding-top: max(14px, env(safe-area-inset-top));
 }
 header {
     display: flex;
     justify-content: space-between;
     align-items: center;
     margin-bottom: 1rem;
+}
+.header-actions {
+    display: flex;
+    gap: 0.5rem;
 }
 input, textarea, button {
     background-color: var(--input-bg);
@@ -35,6 +39,10 @@ button {
     cursor: pointer;
     font-weight: bold;
 }
+.button-row {
+    display: flex;
+    gap: 0.5rem;
+}
 [dir="rtl"] {
     text-align: right;
     direction: rtl;
@@ -44,4 +52,37 @@ button {
     padding: 1rem;
     margin-bottom: 1rem;
     border-radius: 8px;
+    cursor: pointer;
+}
+.recipe-detail {
+    display: none;
+    padding-top: 1rem;
+}
+.recipe-detail.open {
+    display: block;
+}
+.checkbox-item {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.25rem 0;
+}
+.yt-link {
+    display: inline-block;
+    background: #333;
+    padding: 0.5rem;
+    border-radius: 20px;
+    text-decoration: none;
+    color: white;
+    margin-top: 0.5rem;
+}
+.modal {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background: var(--input-bg);
+    padding: 2rem;
+    border: 1px solid #333;
+    z-index: 100;
 }

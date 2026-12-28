@@ -9,12 +9,18 @@
 <body>
     <header>
         <h1 id="app-title" data-en="YT Recipes" data-ar="وصفات يوتيوب">YT Recipes</h1>
-        <button id="lang-toggle">عربي / EN</button>
+        <div class="header-actions">
+            <button id="settings-btn">⚙️</button>
+            <button id="lang-toggle">عربي / EN</button>
+        </div>
     </header>
     <main>
         <section id="recipe-input">
             <input type="text" id="yt-url" placeholder="Paste YouTube URL">
-            <button id="load-video" data-en="Load Video" data-ar="تحميل الفيديو">Load Video</button>
+            <div class="button-row">
+                <button id="load-video" data-en="Load Video" data-ar="تحميل الفيديو">Load Video</button>
+                <button id="extract-recipe" data-en="Extract Recipe" data-ar="استخراج الوصفة">Extract Recipe</button>
+            </div>
             <div id="video-preview"></div>
             <input type="text" id="recipe-title" placeholder="Recipe Title">
             <textarea id="recipe-ingredients" placeholder="Ingredients (one per line)"></textarea>
@@ -26,6 +32,11 @@
             <div id="recipes-container"></div>
         </section>
     </main>
+    <div id="settings-modal" class="modal" style="display:none">
+        <input type="text" id="worker-url" placeholder="Enter Extractor API URL">
+        <button id="save-settings">Save Settings</button>
+        <button id="close-settings">Close</button>
+    </div>
     <script src="js/app.js"></script>
 </body>
 </html>
