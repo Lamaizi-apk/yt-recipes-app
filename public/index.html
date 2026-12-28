@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>YT Recipes</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <header>
+        <h1 id="app-title" data-en="YT Recipes" data-ar="وصفات يوتيوب">YT Recipes</h1>
+        <button id="lang-toggle">عربي / EN</button>
+    </header>
+    <main>
+        <section id="recipe-input">
+            <input type="text" id="yt-url" placeholder="Paste YouTube URL">
+            <button id="load-video" data-en="Load Video" data-ar="تحميل الفيديو">Load Video</button>
+            <div id="video-preview"></div>
+            <input type="text" id="recipe-title" placeholder="Recipe Title">
+            <textarea id="recipe-ingredients" placeholder="Ingredients (one per line)"></textarea>
+            <textarea id="recipe-steps" placeholder="Steps (one per line)"></textarea>
+            <button id="save-recipe" data-en="Save Recipe" data-ar="حفظ الوصفة">Save Recipe</button>
+        </section>
+        <section id="recipe-list">
+            <input type="text" id="search-recipes" placeholder="Search...">
+            <div id="recipes-container"></div>
+        </section>
+    </main>
+    <script src="js/app.js"></script>
+</body>
+</html>

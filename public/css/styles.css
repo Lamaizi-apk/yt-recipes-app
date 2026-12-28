@@ -1,0 +1,47 @@
+:root {
+    --bg-color: #121212;
+    --text-color: #e0e0e0;
+    --primary-color: #ff0000;
+    --input-bg: #1e1e1e;
+}
+body {
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    font-family: sans-serif;
+    margin: 0;
+    padding: 1rem;
+    padding-top: env(safe-area-inset-top);
+}
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1rem;
+}
+input, textarea, button {
+    background-color: var(--input-bg);
+    color: var(--text-color);
+    border: 1px solid #333;
+    display: block;
+    width: 100%;
+    margin-bottom: 0.5rem;
+    padding: 0.75rem;
+    box-sizing: border-box;
+    border-radius: 4px;
+}
+button {
+    background-color: var(--primary-color);
+    border: none;
+    cursor: pointer;
+    font-weight: bold;
+}
+[dir="rtl"] {
+    text-align: right;
+    direction: rtl;
+}
+.recipe-card {
+    border: 1px solid #333;
+    padding: 1rem;
+    margin-bottom: 1rem;
+    border-radius: 8px;
+}
