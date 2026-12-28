@@ -20,6 +20,11 @@ jobs:
       - name: Add Android
         run: |
           npx cap add android || npx cap sync android
+      - name: Set up Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '21'
       - name: Build Debug APK
         run: |
           cd android
