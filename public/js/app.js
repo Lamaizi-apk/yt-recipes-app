@@ -1,8 +1,9 @@
 const recipesContainer = document.getElementById('recipes-container');
 const detailView = document.getElementById('detail-view');
+const DEFAULT_WORKER_URL = 'https://yt-recipes-worker.med-lamaizi-job.workers.dev';
 
 // Initial setup
-document.getElementById('worker-url').value = localStorage.getItem('workerUrl') || '';
+document.getElementById('worker-url').value = localStorage.getItem('workerUrl') || DEFAULT_WORKER_URL;
 
 function showView(id, btn) {
     document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
@@ -30,8 +31,7 @@ function showToast(message) {
 
 document.getElementById('load-video').onclick = async () => {
     const url = document.getElementById('yt-url').value;
-    const workerUrl = localStorage.getItem('workerUrl');
-    if (!workerUrl) return showToast('يرجى إعداد رابط Worker أولاً');
+    const workerUrl = localStorage.getItem('workerUrl') || DEFAULT_WORKER_URL;
 
     const ytId = getYouTubeId(url);
     if (!ytId) return showToast('رابط يوتيوب غير صالح');
