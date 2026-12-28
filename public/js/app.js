@@ -1,9 +1,11 @@
 const recipesContainer = document.getElementById('recipes-container');
 const detailView = document.getElementById('detail-view');
 
-function showView(id) {
+function showView(id, btn) {
     document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
     document.getElementById(id).classList.add('active');
+    document.querySelectorAll('.nav button').forEach(b => b.classList.remove('active'));
+    if(btn) btn.classList.add('active');
 }
 
 function getYouTubeId(url) {
@@ -15,6 +17,14 @@ function getYouTubeId(url) {
 function renderRecipes() {
     const recipes = JSON.parse(localStorage.getItem('recipes') || '[]');
     recipesContainer.innerHTML = '';
+    if (recipes.length === 0) {
+        recipesContainer.innerHTML = `
+            <div class="empty-state">
+                <p>لا توجد وصفات بعد</p>
+                <button class="btn" onclick="showView('view-add', document.querySelectorAll('.nav button')[1])">+ إضافة وصفة</button>
+            </div>`;
+        return;
+    }
     recipes.forEach(r => {
         const div = document.createElement('div');
         div.className = 'card';
@@ -22,8 +32,11 @@ function renderRecipes() {
         const ytId = getYouTubeId(r.ytUrl || '');
         div.innerHTML = `
             ${ytId ? `<img src="https://img.youtube.com/vi/${ytId}/0.jpg">` : '<div style="height:100px;background:var(--card-bg)"></div>'}
-            <h3>${r.title}</h3>
-            <p>${r.ingredients.length} ingredients</p>
+            <div class="card-content">
+                <h3>${r.title}</h3>
+                <p>${r.ingredients.length} مكونات</p>
+            </div>
+            <div class="badge">${ytId ? 'YouTube' : 'يدوي'}</div>
         `;
         recipesContainer.appendChild(div);
     });
@@ -52,7 +65,7 @@ function openDetail(id) {
         ${r.steps.map((step, i) => `
             <div class="checkbox-item"><input type="checkbox" ${r.checkedItems.includes('step-'+i) ? 'checked' : ''} onchange="toggleItem(${r.id}, 'step', ${i})"> ${step}</div>
         `).join('')}
-        <button onclick="deleteRecipe(${r.id})" style="color:red;margin-top:20px;">Delete Recipe</button>
+        <button onclick="deleteRecipe(${r.id})" style="color:red;background:transparent;border:none;margin-top:20px;">Delete Recipe</button>
     `;
     detailView.classList.add('active');
 }
@@ -72,6 +85,7 @@ window.toggleItem = function(recipeId, type, index) {
 };
 
 window.deleteRecipe = function(id) {
+    if(!confirm("Are you sure?")) return;
     let recipes = JSON.parse(localStorage.getItem('recipes') || '[]');
     recipes = recipes.filter(r => r.id !== id);
     localStorage.setItem('recipes', JSON.stringify(recipes));
@@ -92,7 +106,7 @@ document.getElementById('save-recipe').onclick = () => {
     recipes.push(r);
     localStorage.setItem('recipes', JSON.stringify(recipes));
     renderRecipes();
-    showView('view-recipes');
+    showView('view-recipes', document.querySelectorAll('.nav button')[0]);
 };
 
 renderRecipes();

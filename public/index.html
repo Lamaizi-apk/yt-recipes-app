@@ -7,37 +7,38 @@
     <link rel="stylesheet" href="css/styles.css">
 </head>
 <body>
+    <header>وصفات يوتيوب / YT Recipes</header>
     <div id="view-recipes" class="view active">
-        <input type="text" id="search-recipes" placeholder="Search...">
+        <input type="text" id="search-recipes" class="search-bar" placeholder="البحث عن وصفة...">
         <div class="recipe-grid" id="recipes-container"></div>
     </div>
     <div id="view-add" class="view">
         <div class="tab-toggle">
-            <button id="mode-yt" class="active">YouTube AI</button>
-            <button id="mode-manual">Manual</button>
+            <button id="mode-yt" class="active" onclick="setMode('yt')">YouTube AI</button>
+            <button id="mode-manual" onclick="setMode('manual')">يدوي</button>
         </div>
         <div id="form-yt">
-            <input type="text" id="yt-url" placeholder="Paste YouTube URL">
-            <button id="load-video" class="btn">Load Video</button>
+            <input type="text" id="yt-url" placeholder="رابط يوتيوب">
+            <button id="load-video" class="btn">تحميل الفيديو</button>
             <div id="video-preview"></div>
         </div>
-        <input type="text" id="recipe-title" placeholder="Recipe Title">
-        <textarea id="recipe-ingredients" placeholder="Ingredients (one per line)"></textarea>
-        <textarea id="recipe-steps" placeholder="Steps (one per line)"></textarea>
-        <button id="save-recipe" class="btn">Save Recipe</button>
+        <input type="text" id="recipe-title" placeholder="عنوان الوصفة">
+        <textarea id="recipe-ingredients" placeholder="المكونات (واحدة في كل سطر)"></textarea>
+        <textarea id="recipe-steps" placeholder="الخطوات (واحدة في كل سطر)"></textarea>
+        <button id="save-recipe" class="btn">حفظ الوصفة</button>
     </div>
     <div id="view-settings" class="view">
         <button id="lang-toggle" class="btn">عربي / EN</button>
-        <input type="text" id="worker-url" placeholder="Worker URL">
-        <button id="save-settings" class="btn">Save Settings</button>
+        <input type="text" id="worker-url" placeholder="رابط Worker">
+        <button id="save-settings" class="btn">حفظ الإعدادات</button>
     </div>
-    <nav class="nav">
-        <button onclick="showView('view-recipes')">Recipes</button>
-        <button onclick="showView('view-add')">+ Add</button>
-        <button onclick="showView('view-settings')">Settings</button>
+    <nav class="nav" id="main-nav">
+        <button onclick="showView('view-recipes', this)" class="active"><span>📖</span>وصفاتي</button>
+        <button onclick="showView('view-add', this)"><span>➕</span>إضافة</button>
+        <button onclick="showView('view-settings', this)"><span>⚙</span>الإعدادات</button>
     </nav>
     <div id="detail-view">
-        <button onclick="closeDetail()">Back</button>
+        <button onclick="closeDetail()" class="btn" style="width:auto">Back</button>
         <h2 id="detail-title"></h2>
         <div id="detail-content"></div>
     </div>
