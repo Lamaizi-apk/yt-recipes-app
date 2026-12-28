@@ -2,9 +2,6 @@ const recipesContainer = document.getElementById('recipes-container');
 const detailView = document.getElementById('detail-view');
 const DEFAULT_WORKER_URL = 'https://yt-recipes-worker.med-lamaizi-job.workers.dev';
 
-// Initial setup
-document.getElementById('worker-url').value = localStorage.getItem('workerUrl') || DEFAULT_WORKER_URL;
-
 function showView(id, btn) {
     document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
     document.getElementById(id).classList.add('active');
@@ -31,7 +28,8 @@ function showToast(message) {
 
 document.getElementById('load-video').onclick = async () => {
     const url = document.getElementById('yt-url').value;
-    const workerUrl = localStorage.getItem('workerUrl') || DEFAULT_WORKER_URL;
+    const selectedLang = document.getElementById('yt-lang').value;
+    const workerUrl = DEFAULT_WORKER_URL;
 
     const ytId = getYouTubeId(url);
     if (!ytId) return showToast('رابط يوتيوب غير صالح');
@@ -40,7 +38,7 @@ document.getElementById('load-video').onclick = async () => {
     showToast('جاري التحميل...');
 
     try {
-        const response = await fetch(`${workerUrl}?url=${encodeURIComponent(url)}`);
+        const response = await fetch(`${workerUrl}?url=${encodeURIComponent(url)}&lang=${selectedLang}`);
         const data = await response.json();
         document.getElementById('recipe-title').value = data.title;
         document.getElementById('recipe-ingredients').value = data.ingredients.join('\n');
@@ -83,11 +81,6 @@ document.getElementById('save-recipe').onclick = () => {
 
 document.getElementById('mode-yt').onclick = () => setMode('yt');
 document.getElementById('mode-manual').onclick = () => setMode('manual');
-
-document.getElementById('save-settings').onclick = () => {
-    localStorage.setItem('workerUrl', document.getElementById('worker-url').value);
-    showToast('تم حفظ الإعدادات');
-};
 
 document.getElementById('lang-toggle').onclick = () => {
     const html = document.documentElement;

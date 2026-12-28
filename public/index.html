@@ -19,6 +19,12 @@
         </div>
         <div id="form-yt">
             <input type="text" id="yt-url" placeholder="رابط يوتيوب">
+            <select id="yt-lang">
+                <option value="auto">لغة الفيديو (Original)</option>
+                <option value="ar" selected>العربية (Arabic)</option>
+                <option value="fr">Français (French)</option>
+                <option value="en">English</option>
+            </select>
             <button id="load-video" class="btn">تحميل الفيديو</button>
             <div id="video-preview"></div>
         </div>
@@ -29,8 +35,6 @@
     </div>
     <div id="view-settings" class="view">
         <button id="lang-toggle" class="btn">عربي / EN</button>
-        <input type="text" id="worker-url" placeholder="رابط Worker">
-        <button id="save-settings" class="btn">حفظ الإعدادات</button>
     </div>
     <nav class="nav" id="main-nav">
         <button onclick="showView('view-recipes', this)" class="active"><span>📖</span>وصفاتي</button>
