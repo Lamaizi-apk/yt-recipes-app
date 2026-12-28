@@ -35,7 +35,7 @@ header {
   font-size: 0.8rem;
 }
 .nav button.active { color: var(--accent); }
-.view { display: none; padding: 16px; }
+.view { display: none; padding: 16px 16px 160px; }
 .view.active { display: block; }
 .recipe-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
 .card {
@@ -70,14 +70,19 @@ textarea {
   box-sizing: border-box;
 }
 .lang-select {
-  background: #1a1816;
+  background: #1a1816 url("data:image/svg+xml;charset=utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23ffffff'%3E%3Cpath d='M7 10l5 5 5-5z'/%3E%3C/svg%3E") no-repeat right 12px center;
+  background-size: 24px;
   color: #f5f0ea;
   border: 1px solid rgba(242, 204, 143, 0.18);
   border-radius: 12px;
-  padding: 10px 14px;
+  padding: 10px 36px 10px 14px;
   width: 100%;
   margin-bottom: 10px;
-  appearance: none; /* remove default arrow */
+  appearance: none;
+}
+[dir="rtl"] .lang-select {
+  background-position: left 12px center;
+  padding: 10px 14px 10px 36px;
 }
 #loading-banner {
   opacity: 0;
