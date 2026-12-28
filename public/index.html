@@ -7,35 +7,39 @@
     <link rel="stylesheet" href="css/styles.css">
 </head>
 <body>
-    <header>
-        <h1 id="app-title" data-en="YT Recipes" data-ar="وصفات يوتيوب">YT Recipes</h1>
-        <div class="header-actions">
-            <button id="settings-btn">⚙️</button>
-            <button id="lang-toggle">عربي / EN</button>
+    <div id="view-recipes" class="view active">
+        <input type="text" id="search-recipes" placeholder="Search...">
+        <div class="recipe-grid" id="recipes-container"></div>
+    </div>
+    <div id="view-add" class="view">
+        <div class="tab-toggle">
+            <button id="mode-yt" class="active">YouTube AI</button>
+            <button id="mode-manual">Manual</button>
         </div>
-    </header>
-    <main>
-        <section id="recipe-input">
+        <div id="form-yt">
             <input type="text" id="yt-url" placeholder="Paste YouTube URL">
-            <div class="button-row">
-                <button id="load-video" data-en="Load Video" data-ar="تحميل الفيديو">Load Video</button>
-                <button id="extract-recipe" data-en="Extract Recipe" data-ar="استخراج الوصفة">Extract Recipe</button>
-            </div>
+            <button id="load-video" class="btn">Load Video</button>
             <div id="video-preview"></div>
-            <input type="text" id="recipe-title" placeholder="Recipe Title">
-            <textarea id="recipe-ingredients" placeholder="Ingredients (one per line)"></textarea>
-            <textarea id="recipe-steps" placeholder="Steps (one per line)"></textarea>
-            <button id="save-recipe" data-en="Save Recipe" data-ar="حفظ الوصفة">Save Recipe</button>
-        </section>
-        <section id="recipe-list">
-            <input type="text" id="search-recipes" placeholder="Search...">
-            <div id="recipes-container"></div>
-        </section>
-    </main>
-    <div id="settings-modal" class="modal" style="display:none">
-        <input type="text" id="worker-url" placeholder="Enter Extractor API URL">
-        <button id="save-settings">Save Settings</button>
-        <button id="close-settings">Close</button>
+        </div>
+        <input type="text" id="recipe-title" placeholder="Recipe Title">
+        <textarea id="recipe-ingredients" placeholder="Ingredients (one per line)"></textarea>
+        <textarea id="recipe-steps" placeholder="Steps (one per line)"></textarea>
+        <button id="save-recipe" class="btn">Save Recipe</button>
+    </div>
+    <div id="view-settings" class="view">
+        <button id="lang-toggle" class="btn">عربي / EN</button>
+        <input type="text" id="worker-url" placeholder="Worker URL">
+        <button id="save-settings" class="btn">Save Settings</button>
+    </div>
+    <nav class="nav">
+        <button onclick="showView('view-recipes')">Recipes</button>
+        <button onclick="showView('view-add')">+ Add</button>
+        <button onclick="showView('view-settings')">Settings</button>
+    </nav>
+    <div id="detail-view">
+        <button onclick="closeDetail()">Back</button>
+        <h2 id="detail-title"></h2>
+        <div id="detail-content"></div>
     </div>
     <script src="js/app.js"></script>
 </body>
